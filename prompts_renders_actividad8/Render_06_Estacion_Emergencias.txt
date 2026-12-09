@@ -1,0 +1,8 @@
+=== Render 6 — Estación de Emergencias ===
+Elemento SST / NTC 1461: Muro equipado con extintor rojo de CO2 a 1.50 m, botiquín tipo B en estuche verde, camilla rígida de rescate y plano de evacuación enmarcado.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D close-up of an office safety station wall with red CO2 fire extinguisher, green first aid kit, rigid stretcher and framed evacuation map, high detail --ar 16:9
+
+PROMPT (ESPAÑOL):
+Primer plano 3D de la pared de una estación de seguridad de oficina con extintor de CO2 rojo, botiquín de primeros auxilios verde, camilla rígida y mapa de evacuación enmarcado, alto detalle --ar 16:9

@@ -1,0 +1,8 @@
+=== Render 2 — Vista Isométrica Completa ===
+Elemento SST / NTC 1461: Corte isométrico mostrando la relación espacial entre estaciones de trabajo, datacenter, cafetería, zona RAEE y salidas etiquetadas.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D isometric cutaway render of a safe IT software development office, labeled green exit doors, fire extinguishers, ergonomic workstations, bright LED lighting, SketchUp V-Ray style --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D en corte isométrico de una oficina de desarrollo de software segura, puertas de salida verdes etiquetadas, extintores de incendios, estaciones de trabajo ergonómicas, iluminación LED brillante, estilo SketchUp V-Ray --ar 16:9

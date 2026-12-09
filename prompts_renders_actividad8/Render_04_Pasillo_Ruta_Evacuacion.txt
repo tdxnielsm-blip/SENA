@@ -1,0 +1,8 @@
+=== Render 4 — Pasillo y Ruta de Evacuación ===
+Elemento SST / NTC 1461: Pasillo principal peatonal de 1.20 m de ancho libre de obstáculos, cintas antideslizantes y señalización NTC 1461 fotoluminiscente aérea.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D interior render of an IT office corridor with glowing green emergency exit signs NTC 1461, clear 1.2m walkway, anti-slip floor strips, photorealistic --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D interior de un pasillo de oficina de TI con señales fotoluminiscentes verdes de salida de emergencia NTC 1461, pasillo despejado de 1.2 m, tiras antideslizantes en el suelo, fotorrealista --ar 16:9

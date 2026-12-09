@@ -1,0 +1,8 @@
+=== Render 10 — Exterior y Punto de Encuentro ===
+Elemento SST / NTC 1461: Salida de emergencia hacia zona descubierta con puerta de barra antipánico y tótem verde del Punto de Encuentro Externo a 25 m.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D exterior render of an office building emergency exit leading to a green marked assembly point sign in an open courtyard, daylight --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D exterior de la salida de emergencia de un edificio de oficinas que conduce a una señal verde de punto de encuentro en un patio abierto, luz de día --ar 16:9

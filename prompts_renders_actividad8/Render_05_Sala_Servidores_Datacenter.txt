@@ -1,0 +1,8 @@
+=== Render 5 — Sala de Servidores Segura ===
+Elemento SST / NTC 1461: Racks 42U anclados estructuralmente, piso técnico cerrado, aire acondicionado de precisión a 20 °C, sensor térmico y extintor de CO2.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D render of a clean modern server room with anchored 42U racks, sealed raised floor, precision AC unit, temperature digital display at 20C, CO2 extinguisher at door --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D de una sala de servidores moderna y limpia con racks de 42U anclados, piso elevado sellado, unidad de aire acondicionado de precisión, pantalla digital de temperatura a 20C, extintor de CO2 en la puerta --ar 16:9

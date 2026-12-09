@@ -1,0 +1,22 @@
+========================================================================
+ GUÍA Y PAQUETE DE PROMPTS PARA RENDERS 3D - ACTIVIDAD 8 (SST TI)
+ Empresa: IbaguéTech Solutions S.A.S. (120 m²)
+========================================================================
+
+INSTRUCCIONES DE USO:
+1. Cada archivo .txt contiene el prompt optimizado para la IA generativa (Midjourney v6, DALL-E 3, Leonardo.ai, Imagen 3, Stable Diffusion).
+2. Copia el texto que aparece en 'PROMPT (ENGLISH)' e ingrésalo en la IA de tu preferencia.
+3. Si usas Midjourney, mantén el parámetro '--ar 16:9' al final para obtener la proporción panorámica ideal para presentaciones y planos.
+4. Si usas herramientas como Floorplanner, Planner 5D, SketchUp o Blender, utiliza las descripciones técnicas de cada archivo como especificación de diseño.
+
+LISTA DE ARCHIVOS INCLUIDOS:
+ - Render_01_Planta_General_TopDown.txt: Render 1 — Planta General Superior (Top-Down)
+ - Render_02_Vista_Isometrica_Completa.txt: Render 2 — Vista Isométrica Completa
+ - Render_03_Puesto_Trabajo_Ergonomico.txt: Render 3 — Detalle del Puesto de Trabajo Ideal
+ - Render_04_Pasillo_Ruta_Evacuacion.txt: Render 4 — Pasillo y Ruta de Evacuación
+ - Render_05_Sala_Servidores_Datacenter.txt: Render 5 — Sala de Servidores Segura
+ - Render_06_Estacion_Emergencias.txt: Render 6 — Estación de Emergencias
+ - Render_07_Punto_Ecologico_RAEE.txt: Render 7 — Punto Ecológico y Zona RAEE
+ - Render_08_Laboratorio_Hardware_Soporte.txt: Render 8 — Laboratorio de Hardware y Soporte
+ - Render_09_Sala_Juntas_Pausas_Activas.txt: Render 9 — Sala de Juntas y Pausas Activas
+ - Render_10_Exterior_Punto_Encuentro.txt: Render 10 — Exterior y Punto de Encuentro

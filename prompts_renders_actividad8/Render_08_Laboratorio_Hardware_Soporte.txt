@@ -1,0 +1,8 @@
+=== Render 8 — Laboratorio de Hardware y Soporte ===
+Elemento SST / NTC 1461: Mesa de prototipado con tapete antiestático (ESD), soporte seguro para cautín, gafas de policarbonato NTC y escalera dieléctrica de fibra de vidrio.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D render of an IT hardware repair bench with ESD mat, dielectric fiberglass ladder mounted on wall, labeled isopropyl alcohol bottle and safety goggles --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D de un banco de reparación de hardware informático con tapete ESD, escalera dieléctrica de fibra de vidrio montada en la pared, botella de alcohol isopropílico etiquetada y gafas de seguridad --ar 16:9

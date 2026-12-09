@@ -1,0 +1,8 @@
+=== Render 7 — Punto Ecológico y Zona RAEE ===
+Elemento SST / NTC 1461: Trío de canecas por código de colores (Blanco, Negro y Verde) y contenedor metálico cerrado/ventilado para acopio temporal de RAEE.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D render of a corporate recycling point with white, black and green bins plus a locked labeled e-waste RAEE collection cabinet for batteries and monitors --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D de un punto de reciclaje corporativo con canecas blanca, negra y verde más un gabinete de recolección de RAEE etiquetado y cerrado para baterías y monitores --ar 16:9

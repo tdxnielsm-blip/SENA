@@ -1,0 +1,8 @@
+=== Render 1 — Planta General Superior (Top-Down) ===
+Elemento SST / NTC 1461: Vista cenital de 120 m², 6 zonas demarcadas, pasillos de 1.20 m de ancho y flechas de evacuación.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D isometric top-down architectural floor plan of a modern 120m2 software office, green evacuation path arrows on floor, ergonomic desks, server room, ecological waste station, clean isometric render --ar 16:9
+
+PROMPT (ESPAÑOL):
+Plano arquitectónico 3D en vista cenital de una oficina de software moderna de 120m2, flechas verdes de ruta de evacuación en el suelo, escritorios ergonómicos, sala de servidores, estación ecológica de residuos, render isométrico limpio --ar 16:9

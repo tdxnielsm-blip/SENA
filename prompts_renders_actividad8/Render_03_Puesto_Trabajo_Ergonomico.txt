@@ -1,0 +1,8 @@
+=== Render 3 — Detalle del Puesto de Trabajo Ideal ===
+Elemento SST / NTC 1461: Puesto ergonómico con silla ajustable, doble monitor en brazo articulado, apoyapiés, ratón vertical y canaleta de cables elevada.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+Photorealistic 3D close-up render of an ergonomic software developer desk, dual monitors on articulating arm, vertical mouse, footrest, hidden cable tray, 4000K lighting --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D fotorrealista en primer plano de un escritorio ergonómico para desarrollador de software, monitores dobles en brazo articulado, ratón vertical, reposapiés, bandeja de cables oculta, iluminación 4000K --ar 16:9

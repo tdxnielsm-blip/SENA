@@ -1,0 +1,8 @@
+=== Render 9 — Sala de Juntas y Pausas Activas ===
+Elemento SST / NTC 1461: Mesa de reuniones con tomas eléctricas empotradas (cero cables cruzados) e infografía mural con ejercicios guiados de pausas activas.
+
+PROMPT (ENGLISH - Recommended for Midjourney / DALL-E 3 / SD / Leonardo):
+3D render of a modern sprint meeting room with recessed desk power outlets, zero floor cables, active break stretching poster on wall --ar 16:9
+
+PROMPT (ESPAÑOL):
+Render 3D de una sala de reuniones moderna con tomas de corriente empotradas en el escritorio, cero cables en el suelo, póster de estiramientos para pausas activas en la pared --ar 16:9

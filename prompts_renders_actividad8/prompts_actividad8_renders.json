@@ -1,0 +1,86 @@
+{
+  "empresa": "IbaguéTech Solutions S.A.S.",
+  "area_m2": 120,
+  "renders": [
+    {
+      "id": 1,
+      "filename": "Render_01_Planta_General_TopDown.txt",
+      "title": "Render 1 — Planta General Superior (Top-Down)",
+      "sst_element": "Vista cenital de 120 m², 6 zonas demarcadas, pasillos de 1.20 m de ancho y flechas de evacuación.",
+      "prompt_en": "3D isometric top-down architectural floor plan of a modern 120m2 software office, green evacuation path arrows on floor, ergonomic desks, server room, ecological waste station, clean isometric render --ar 16:9",
+      "prompt_es": "Plano arquitectónico 3D en vista cenital de una oficina de software moderna de 120m2, flechas verdes de ruta de evacuación en el suelo, escritorios ergonómicos, sala de servidores, estación ecológica de residuos, render isométrico limpio --ar 16:9"
+    },
+    {
+      "id": 2,
+      "filename": "Render_02_Vista_Isometrica_Completa.txt",
+      "title": "Render 2 — Vista Isométrica Completa",
+      "sst_element": "Corte isométrico mostrando la relación espacial entre estaciones de trabajo, datacenter, cafetería, zona RAEE y salidas etiquetadas.",
+      "prompt_en": "3D isometric cutaway render of a safe IT software development office, labeled green exit doors, fire extinguishers, ergonomic workstations, bright LED lighting, SketchUp V-Ray style --ar 16:9",
+      "prompt_es": "Render 3D en corte isométrico de una oficina de desarrollo de software segura, puertas de salida verdes etiquetadas, extintores de incendios, estaciones de trabajo ergonómicas, iluminación LED brillante, estilo SketchUp V-Ray --ar 16:9"
+    },
+    {
+      "id": 3,
+      "filename": "Render_03_Puesto_Trabajo_Ergonomico.txt",
+      "title": "Render 3 — Detalle del Puesto de Trabajo Ideal",
+      "sst_element": "Puesto ergonómico con silla ajustable, doble monitor en brazo articulado, apoyapiés, ratón vertical y canaleta de cables elevada.",
+      "prompt_en": "Photorealistic 3D close-up render of an ergonomic software developer desk, dual monitors on articulating arm, vertical mouse, footrest, hidden cable tray, 4000K lighting --ar 16:9",
+      "prompt_es": "Render 3D fotorrealista en primer plano de un escritorio ergonómico para desarrollador de software, monitores dobles en brazo articulado, ratón vertical, reposapiés, bandeja de cables oculta, iluminación 4000K --ar 16:9"
+    },
+    {
+      "id": 4,
+      "filename": "Render_04_Pasillo_Ruta_Evacuacion.txt",
+      "title": "Render 4 — Pasillo y Ruta de Evacuación",
+      "sst_element": "Pasillo principal peatonal de 1.20 m de ancho libre de obstáculos, cintas antideslizantes y señalización NTC 1461 fotoluminiscente aérea.",
+      "prompt_en": "3D interior render of an IT office corridor with glowing green emergency exit signs NTC 1461, clear 1.2m walkway, anti-slip floor strips, photorealistic --ar 16:9",
+      "prompt_es": "Render 3D interior de un pasillo de oficina de TI con señales fotoluminiscentes verdes de salida de emergencia NTC 1461, pasillo despejado de 1.2 m, tiras antideslizantes en el suelo, fotorrealista --ar 16:9"
+    },
+    {
+      "id": 5,
+      "filename": "Render_05_Sala_Servidores_Datacenter.txt",
+      "title": "Render 5 — Sala de Servidores Segura",
+      "sst_element": "Racks 42U anclados estructuralmente, piso técnico cerrado, aire acondicionado de precisión a 20 °C, sensor térmico y extintor de CO2.",
+      "prompt_en": "3D render of a clean modern server room with anchored 42U racks, sealed raised floor, precision AC unit, temperature digital display at 20C, CO2 extinguisher at door --ar 16:9",
+      "prompt_es": "Render 3D de una sala de servidores moderna y limpia con racks de 42U anclados, piso elevado sellado, unidad de aire acondicionado de precisión, pantalla digital de temperatura a 20C, extintor de CO2 en la puerta --ar 16:9"
+    },
+    {
+      "id": 6,
+      "filename": "Render_06_Estacion_Emergencias.txt",
+      "title": "Render 6 — Estación de Emergencias",
+      "sst_element": "Muro equipado con extintor rojo de CO2 a 1.50 m, botiquín tipo B en estuche verde, camilla rígida de rescate y plano de evacuación enmarcado.",
+      "prompt_en": "3D close-up of an office safety station wall with red CO2 fire extinguisher, green first aid kit, rigid stretcher and framed evacuation map, high detail --ar 16:9",
+      "prompt_es": "Primer plano 3D de la pared de una estación de seguridad de oficina con extintor de CO2 rojo, botiquín de primeros auxilios verde, camilla rígida y mapa de evacuación enmarcado, alto detalle --ar 16:9"
+    },
+    {
+      "id": 7,
+      "filename": "Render_07_Punto_Ecologico_RAEE.txt",
+      "title": "Render 7 — Punto Ecológico y Zona RAEE",
+      "sst_element": "Trío de canecas por código de colores (Blanco, Negro y Verde) y contenedor metálico cerrado/ventilado para acopio temporal de RAEE.",
+      "prompt_en": "3D render of a corporate recycling point with white, black and green bins plus a locked labeled e-waste RAEE collection cabinet for batteries and monitors --ar 16:9",
+      "prompt_es": "Render 3D de un punto de reciclaje corporativo con canecas blanca, negra y verde más un gabinete de recolección de RAEE etiquetado y cerrado para baterías y monitores --ar 16:9"
+    },
+    {
+      "id": 8,
+      "filename": "Render_08_Laboratorio_Hardware_Soporte.txt",
+      "title": "Render 8 — Laboratorio de Hardware y Soporte",
+      "sst_element": "Mesa de prototipado con tapete antiestático (ESD), soporte seguro para cautín, gafas de policarbonato NTC y escalera dieléctrica de fibra de vidrio.",
+      "prompt_en": "3D render of an IT hardware repair bench with ESD mat, dielectric fiberglass ladder mounted on wall, labeled isopropyl alcohol bottle and safety goggles --ar 16:9",
+      "prompt_es": "Render 3D de un banco de reparación de hardware informático con tapete ESD, escalera dieléctrica de fibra de vidrio montada en la pared, botella de alcohol isopropílico etiquetada y gafas de seguridad --ar 16:9"
+    },
+    {
+      "id": 9,
+      "filename": "Render_09_Sala_Juntas_Pausas_Activas.txt",
+      "title": "Render 9 — Sala de Juntas y Pausas Activas",
+      "sst_element": "Mesa de reuniones con tomas eléctricas empotradas (cero cables cruzados) e infografía mural con ejercicios guiados de pausas activas.",
+      "prompt_en": "3D render of a modern sprint meeting room with recessed desk power outlets, zero floor cables, active break stretching poster on wall --ar 16:9",
+      "prompt_es": "Render 3D de una sala de reuniones moderna con tomas de corriente empotradas en el escritorio, cero cables en el suelo, póster de estiramientos para pausas activas en la pared --ar 16:9"
+    },
+    {
+      "id": 10,
+      "filename": "Render_10_Exterior_Punto_Encuentro.txt",
+      "title": "Render 10 — Exterior y Punto de Encuentro",
+      "sst_element": "Salida de emergencia hacia zona descubierta con puerta de barra antipánico y tótem verde del Punto de Encuentro Externo a 25 m.",
+      "prompt_en": "3D exterior render of an office building emergency exit leading to a green marked assembly point sign in an open courtyard, daylight --ar 16:9",
+      "prompt_es": "Render 3D exterior de la salida de emergencia de un edificio de oficinas que conduce a una señal verde de punto de encuentro en un patio abierto, luz de día --ar 16:9"
+    }
+  ]
+}
