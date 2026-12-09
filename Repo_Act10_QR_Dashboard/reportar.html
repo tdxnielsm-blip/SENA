@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte Exprés SST — IbaguéTech</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #F1F5F9; padding: 16px; }
+    .box { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .alert-law { background: #FEF2F2; border-left: 4px solid #DC2626; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 14px; color: #7F1D1D; }
+    label { display: block; font-weight: 700; margin: 12px 0 6px; font-size: 0.9rem; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #CBD5E1; border-radius: 8px; }
+    button[type="submit"] { width: 100%; margin-top: 16px; padding: 12px; background: #1B4332; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="margin-top:0;color:#1B4332;">Reporte SST por Código QR</h2>
+    <div class="alert-law">
+      <strong>Nota normativa obligatoria (Res. 1401/2007 vs. Ley 1562/2012):</strong> Si ya existe lesión o afectación a la salud de una persona, active primero la atención de emergencia (Línea 123 / Brigada) y realice el reporte formal de accidente ante el empleador y la ARL.
+    </div>
+    <form id="repForm">
+      <label>Zona Física</label>
+      <input id="zona" required />
+      <label>Tipo de Evento</label>
+      <select id="tipo"><option>Condición insegura</option><option>Acto subestándar</option><option>Incidente de trabajo</option></select>
+      <label>Peligro GTC 45</label>
+      <select id="peligro">
+        <option>Condiciones de seguridad - Eléctrico</option>
+        <option>Condiciones de seguridad - Locativo</option>
+        <option>Biomecánico - Postura / Cargas</option>
+        <option>Químico - Sustancias / Polvo</option>
+        <option>Físico - Iluminación / Térmico</option>
+        <option>Psicosocial</option>
+      </select>
+      <label>Prioridad (SLA)</label>
+      <select id="prioridad">
+        <option value="Alta">🔴 Alta — Riesgo inminente (24 h)</option>
+        <option value="Media">🟡 Media (72 h)</option>
+        <option value="Baja">🟢 Baja (7 días)</option>
+      </select>
+      <label>Descripción breve</label>
+      <textarea id="desc" rows="3" required placeholder="Describe la condición o incidente observado..."></textarea>
+      <label>Fotografía (opcional)</label>
+      <input type="file" accept="image/*" capture="environment" />
+      <button type="submit">Enviar Reporte SST</button>
+    </form>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('zona').value = params.get('zona') || 'Estaciones_Desarrollo_TI';
+    document.getElementById('repForm').onsubmit = (e) => {
+      e.preventDefault();
+      const lista = JSON.parse(localStorage.getItem('reportes_sst') || '[]');
+      const id = `SST-2026-${String(lista.length + 11).padStart(3,'0')}`;
+      const prio = document.getElementById('prioridad').value;
+      lista.unshift({
+        id_reporte: id,
+        fecha_creacion: new Date().toISOString(),
+        zona: document.getElementById('zona').value,
+        tipo_evento: document.getElementById('tipo').value,
+        peligro_gtc45: document.getElementById('peligro').value,
+        prioridad: prio,
+        descripcion: document.getElementById('desc').value,
+        estado: 'Reportado',
+        accion_correctiva: '',
+        fecha_cierre: ''
+      });
+      localStorage.setItem('reportes_sst', JSON.stringify(lista));
+      if (prio === 'Alta') alert(`Radicado ${id} guardado. PRIORIDAD ALTA: Notifique verbalmente de inmediato a la brigada o jefe inmediato.`);
+      else alert(`Radicado ${id} guardado correctamente en el Dashboard SST.`);
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>

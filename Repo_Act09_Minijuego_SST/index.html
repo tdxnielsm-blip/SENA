@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Decisiones SST — IbaguéTech</title>
+  <style>
+* { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+body { margin: 0; background: #0F172A; color: #F8FAFC; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.app { width: 100%; max-width: 680px; background: #1E293B; border: 1px solid #334155; border-radius: 16px; padding: 24px; }
+.hud { display: flex; justify-content: space-between; align-items: center; background: #0F172A; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 700; }
+.btn { width: 100%; padding: 14px 16px; margin: 8px 0; border-radius: 10px; border: 1px solid #475569; background: #334155; color: #F8FAFC; font-size: 1rem; font-weight: 600; cursor: pointer; text-align: left; }
+.btn:hover { background: #475569; }
+.btn-primary { background: #10B981; color: #0F172A; border: none; text-align: center; }
+.modal { position: fixed; inset: 0; background: rgba(15,23,42,0.85); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal.open { display: flex; }
+.modal-box { background: #1E293B; border: 2px solid #10B981; border-radius: 14px; padding: 24px; max-width: 520px; width: 100%; }
+.hidden { display: none; }
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <div id="startScreen">
+      <h1>Simulador de Decisiones SST</h1>
+      <p>Identifica la intervención correcta según la Jerarquía de Controles en IbaguéTech Solutions S.A.S. Tienes 3 vidas y 90 segundos.</p>
+      <button class="btn btn-primary" onclick="startGame()">Jugar Ahora</button>
+    </div>
+    <div id="gameScreen" class="hidden">
+      <div class="hud">
+        <span id="hudVidas">❤️❤️❤️</span>
+        <span id="hudPuntos">0 pts</span>
+        <span id="hudTiempo">90s</span>
+        <span id="hudProg">1/10</span>
+      </div>
+      <div id="escenario" style="color:#F59E0B;font-weight:700;margin-bottom:8px;"></div>
+      <h2 id="situacion" style="margin-top:0;font-size:1.2rem;"></h2>
+      <div id="opciones"></div>
+    </div>
+    <div id="endScreen" class="hidden">
+      <h2>Resultado Final SST</h2>
+      <p id="finalStats" style="font-size:1.15rem;font-weight:700;color:#10B981;"></p>
+      <p id="finalFallos"></p>
+      <button class="btn btn-primary" onclick="startGame()">Volver a Jugar</button>
+    </div>
+  </div>
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <h3 id="fbTitle"></h3>
+      <p id="fbText"></p>
+      <button class="btn btn-primary" onclick="nextReto()">Continuar</button>
+    </div>
+  </div>
+  <script>
+let retos = [], idx = 0, vidas = 3, puntaje = 0, tiempo = 90, timer = null, fallos = [];
+
+async function init() {
+  retos = [
+  {
+    "id": 1,
+    "escenario": "Estaciones de Desarrollo TI",
+    "clasificacion_gtc45": "Condiciones de seguridad - Eléctrico",
+    "situacion": "Multitoma deteriorada en el piso con café derramado cerca de cables de monitores.",
+    "opciones": [
+      {
+        "texto": "Secar superficialmente con servilleta y conectar",
+        "correcta": false,
+        "feedback": "Riesgo de choque eléctrico: persiste energía activa y humedad en conductores."
+      },
+      {
+        "texto": "Desenergizar circuito, retirar regleta e instalar canaleta GFCI",
+        "correcta": true,
+        "feedback": "Correcto: control de ingeniería y eliminación que previene descarga eléctrica."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "escenario": "Cuarto de Servidores",
+    "clasificacion_gtc45": "Condiciones de seguridad - Trabajo en altura",
+    "situacion": "Necesitas reiniciar un switch ubicado a 1,9 m de altura en el rack.",
+    "opciones": [
+      {
+        "texto": "Subirse a una silla giratoria con ruedas frenándola con el pie",
+        "correcta": false,
+        "feedback": "Acto subestándar: puede rodar y causar caída con fractura de muñeca."
+      },
+      {
+        "texto": "Usar escalera dieléctrica tipo tijera certificada",
+        "correcta": true,
+        "feedback": "Correcto: sustitución segura que evita caídas y contacto eléctrico."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "escenario": "Pasillo de Desarrollo",
+    "clasificacion_gtc45": "Condiciones de seguridad - Locativo",
+    "situacion": "Tres cables de red Ethernet cruzan el pasillo hacia la sala de sprint.",
+    "opciones": [
+      {
+        "texto": "Pegar cinta adhesiva transparente encima",
+        "correcta": false,
+        "feedback": "Control ineficaz: la cinta se despega y mantiene el riesgo de tropiezo."
+      },
+      {
+        "texto": "Instalar canaleta de piso señalizada NTC 1461",
+        "correcta": true,
+        "feedback": "Correcto: control de ingeniería que elimina caídas al mismo nivel."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "escenario": "Sala de Racks 42U",
+    "clasificacion_gtc45": "Condiciones de seguridad - Mecánico",
+    "situacion": "Vas a extraer dos bandejas pesadas de un gabinete 42U sin anclar.",
+    "opciones": [
+      {
+        "texto": "Extraerlas al tiempo rápidamente para ahorrar tiempo",
+        "correcta": false,
+        "feedback": "Peligro de volcamiento del gabinete y aplastamiento de piernas."
+      },
+      {
+        "texto": "Anclar el gabinete al piso/muro y extraer una bandeja a la vez",
+        "correcta": true,
+        "feedback": "Correcto: previene pérdida de centro de gravedad y volcamiento."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "escenario": "Bodega RAEE",
+    "clasificacion_gtc45": "Químico - Material particulado",
+    "situacion": "Debes limpiar polvo y tóner acumulado en computadores obsoletos.",
+    "opciones": [
+      {
+        "texto": "Soplar con aire comprimido en cuarto cerrado",
+        "correcta": false,
+        "feedback": "Dispersa polvo tóxico y puede causar crisis respiratoria aguda."
+      },
+      {
+        "texto": "Usar aspiración HEPA, ventilación y mascarilla N95 + gafas",
+        "correcta": true,
+        "feedback": "Correcto: combina control de ingeniería y EPP respiratorio."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "escenario": "Laboratorio de Hardware",
+    "clasificacion_gtc45": "Químico - Líquidos",
+    "situacion": "Encuentras un atomizador sin etiqueta con olor a alcohol isopropílico.",
+    "opciones": [
+      {
+        "texto": "Usarlo directamente sin gafas porque ya conoces el olor",
+        "correcta": false,
+        "feedback": "Riesgo de salpicadura ocular grave sin Ficha de Seguridad."
+      },
+      {
+        "texto": "Rotular según SGA, consultar FDS y usar gafas de seguridad",
+        "correcta": true,
+        "feedback": "Correcto: control administrativo y EPP ocular obligatorio."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "escenario": "Estación Backend",
+    "clasificacion_gtc45": "Biomecánico - Postura",
+    "situacion": "Llevas 4 horas seguidas codificando con el monitor muy bajo y sin pausas.",
+    "opciones": [
+      {
+        "texto": "Continuar hasta terminar el módulo sin levantarse",
+        "correcta": false,
+        "feedback": "Aumenta riesgo de cervicalgia y Síndrome Visual Informático."
+      },
+      {
+        "texto": "Elevar monitor a nivel de ojos y hacer pausa activa 20-20-20",
+        "correcta": true,
+        "feedback": "Correcto: mejora postura cervical y previene fatiga visual."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "escenario": "Cuarto Eléctrico / UPS",
+    "clasificacion_gtc45": "Condiciones de seguridad - Mecánico",
+    "situacion": "Un ventilador de rack hace ruido y sigue energizado.",
+    "opciones": [
+      {
+        "texto": "Acercar los dedos para frenarlo y ubicar el ruido",
+        "correcta": false,
+        "feedback": "Riesgo alto de laceración o amputación en dedos."
+      },
+      {
+        "texto": "Apagar equipo y aplicar bloqueo y etiquetado (LOTO)",
+        "correcta": true,
+        "feedback": "Correcto: procedimiento LOTO obligatorio antes de intervenir."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "escenario": "Trabajo en Casa",
+    "clasificacion_gtc45": "Condiciones de seguridad - Locativo",
+    "situacion": "En horario laboral bajas corriendo las escaleras de casa por un domicilio corporativo.",
+    "opciones": [
+      {
+        "texto": "Correr sin sujetarse del pasamanos para no perder la llamada",
+        "correcta": false,
+        "feedback": "Puede generar accidente de trabajo por caída y fractura."
+      },
+      {
+        "texto": "Bajar con calma usando pasamanos y calzado antideslizante",
+        "correcta": true,
+        "feedback": "Correcto: el autocuidado aplica igual en trabajo en casa."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "escenario": "Equipo Scrum",
+    "clasificacion_gtc45": "Psicosocial - Acoso laboral",
+    "situacion": "Un líder ridiculiza a un compañero en cada daily y le cambia horarios sin razón.",
+    "opciones": [
+      {
+        "texto": "Ignorarlo porque hace parte de la presión normal del proyecto",
+        "correcta": false,
+        "feedback": "Puede escalar a daño psicosocial grave y vulnera la Ley 1010/2006."
+      },
+      {
+        "texto": "Activar ruta confidencial ante el Comité de Convivencia Laboral (CCL)",
+        "correcta": true,
+        "feedback": "Correcto: conforme a Ley 1010/2006 y Resolución 3461/2025."
+      }
+    ]
+  }
+]
+;
+  
+}
+function startGame() {
+  idx = 0; vidas = 3; puntaje = 0; tiempo = 90; fallos = [];
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('endScreen').classList.add('hidden');
+  document.getElementById('gameScreen').classList.remove('hidden');
+  renderReto();
+  startClock();
+}
+function startClock() {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if (tiempo > 0) { tiempo--; updateHud(); }
+    else { endGame(); }
+  }, 1000);
+}
+function updateHud() {
+  document.getElementById('hudVidas').textContent = '❤️ '.repeat(vidas) || '0';
+  document.getElementById('hudPuntos').textContent = `${puntaje} pts`;
+  document.getElementById('hudTiempo').textContent = `${tiempo}s`;
+  document.getElementById('hudProg').textContent = `${Math.min(idx+1, retos.length)}/${retos.length}`;
+}
+function renderReto() {
+  if (idx >= retos.length || vidas <= 0) return endGame();
+  updateHud();
+  const r = retos[idx];
+  document.getElementById('escenario').textContent = `${r.escenario} · ${r.clasificacion_gtc45}`;
+  document.getElementById('situacion').textContent = r.situacion;
+  const cont = document.getElementById('opciones');
+  cont.innerHTML = '';
+  r.opciones.forEach(op => {
+    const b = document.createElement('button');
+    b.className = 'btn';
+    b.textContent = op.texto;
+    b.onclick = () => selectOption(op, r);
+    cont.appendChild(b);
+  });
+}
+function selectOption(op, r) {
+  clearInterval(timer);
+  if (op.correcta) { puntaje += 100; }
+  else { vidas = Math.max(0, vidas - 1); fallos.push(r.clasificacion_gtc45); }
+  updateHud();
+  document.getElementById('fbTitle').textContent = op.correcta ? '✅ Decisión Segura (+100 pts)' : '⚠️ Riesgo Crítico (-1 vida)';
+  document.getElementById('fbText').textContent = op.feedback;
+  document.getElementById('modal').classList.add('open');
+}
+function nextReto() {
+  document.getElementById('modal').classList.remove('open');
+  idx++;
+  if (idx >= retos.length || vidas <= 0) endGame();
+  else { renderReto(); startClock(); }
+}
+function endGame() {
+  clearInterval(timer);
+  document.getElementById('gameScreen').classList.add('hidden');
+  document.getElementById('endScreen').classList.remove('hidden');
+  const pct = retos.length ? Math.round((puntaje / (retos.length * 100)) * 100) : 0;
+  const nivel = pct >= 80 ? 'Líder SST' : pct >= 50 ? 'Vigía Preventivo' : 'Observador Inicial';
+  document.getElementById('finalStats').textContent = `Puntaje: ${puntaje} (${pct}%) — Nivel: ${nivel}`;
+  document.getElementById('finalFallos').textContent = fallos.length ? `Peligros a reforzar: ${fallos.join(', ')}` : '¡Sin fallos! Excelente cultura preventiva.';
+}
+init();
+
+</script>
+</body>
+</html>
