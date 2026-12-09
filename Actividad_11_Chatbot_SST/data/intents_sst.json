@@ -1,0 +1,201 @@
+[
+  {
+    "id": "emergencia_prioridad_0",
+    "prioridad": 0,
+    "palabras_clave": [
+      "sangrado",
+      "hemorragia",
+      "descarga electrica",
+      "electrocutado",
+      "desmayo",
+      "incendio",
+      "no respira",
+      "fractura",
+      "emergencia",
+      "cable pelado"
+    ],
+    "respuesta_pasos": [
+      "ALERTA INMEDIATA: Llama ya a la Línea 123.",
+      "Corta energía eléctrica solo si es seguro hacerlo.",
+      "Activa la Brigada de Emergencias interna y comunica a la línea de emergencias de tu ARL."
+    ],
+    "nota_privacidad": "Atención prioritaria: anula cualquier trámite administrativo.",
+    "norma_vigente": "Ley 1562 de 2012 y Plan de Emergencias SG-SST."
+  },
+  {
+    "id": "ruta_accidente_trabajo",
+    "prioridad": 1,
+    "palabras_clave": [
+      "accidente",
+      "me cai",
+      "lesion",
+      "golpe",
+      "corte",
+      "at"
+    ],
+    "respuesta_pasos": [
+      "1. Si hay emergencia médica, acude a urgencias o llama al 123.",
+      "2. Informa inmediatamente a tu jefe directo y al Coordinador SST.",
+      "3. La empresa debe radicar el FURAT ante la ARL dentro de las 48 horas hábiles siguientes."
+    ],
+    "norma_vigente": "Ley 1562 de 2012 (Art. 3) y Decreto 1072 de 2015."
+  },
+  {
+    "id": "ruta_incidente",
+    "prioridad": 1,
+    "palabras_clave": [
+      "incidente",
+      "casi me cae",
+      "casi me lastimo",
+      "no me lastime",
+      "sustos"
+    ],
+    "respuesta_pasos": [
+      "1. Un incidente tuvo potencial de accidente pero no dejó lesiones.",
+      "2. Repórtalo hoy mismo por el QR SST o al Coordinador SST.",
+      "3. El COPASST investigará las causas en máximo 15 días para prevenir futuros AT."
+    ],
+    "norma_vigente": "Resolución 1401 de 2007 (Art. 3 y 4)."
+  },
+  {
+    "id": "ruta_copasst",
+    "prioridad": 1,
+    "palabras_clave": [
+      "copasst",
+      "comite paritario",
+      "vigia",
+      "inspeccion"
+    ],
+    "respuesta_pasos": [
+      "1. El COPASST promueve y vigila las normas SST (1 representante empleador + 1 trabajadores con suplentes en IbaguéTech).",
+      "2. Se reúne mensualmente y participa en investigaciones de AT.",
+      "3. Puedes contactarlo al correo copasst@ibaguetech.co."
+    ],
+    "norma_vigente": "Resolución 2013 de 1986 y Resolución 0312 de 2019."
+  },
+  {
+    "id": "ruta_acoso_laboral",
+    "prioridad": 1,
+    "palabras_clave": [
+      "acoso",
+      "maltrato",
+      "persecucion",
+      "ridiculiza",
+      "humillacion",
+      "cambia horarios",
+      "ccl",
+      "convivencia"
+    ],
+    "respuesta_pasos": [
+      "1. Recopila evidencias objetivas (correos, mensajes, fechas y testigos).",
+      "2. Radica tu caso por el canal confidencial del Comité de Convivencia Laboral (ccl@ibaguetech.co).",
+      "3. El CCL tramitará el caso bajo estricta reserva y citará espacios de conciliación."
+    ],
+    "nota_privacidad": "CONFIDENCIALIDAD: Por tu seguridad, NO ingreses nombres propios ni datos sensibles en este chat.",
+    "norma_vigente": "Ley 1010 de 2006 y Resolución 3461 de 2025."
+  },
+  {
+    "id": "ruta_prestaciones",
+    "prioridad": 1,
+    "palabras_clave": [
+      "incapacitado",
+      "salario",
+      "quien me paga",
+      "prestaciones",
+      "indemnizacion",
+      "incapacidad"
+    ],
+    "respuesta_pasos": [
+      "1. Asistenciales: 100% atención médica, cirugía, medicamentos y rehabilitación por la ARL.",
+      "2. Económicas: Subsidio por incapacidad temporal cubierto por la ARL al 100% del IBC desde el día siguiente al AT."
+    ],
+    "norma_vigente": "Ley 1562 de 2012 y Ley 776 de 2002."
+  },
+  {
+    "id": "consulta_teletrabajo",
+    "prioridad": 2,
+    "palabras_clave": [
+      "teletrabajo",
+      "trabajo en casa",
+      "desde casa",
+      "remoto",
+      "escaleras"
+    ],
+    "respuesta_pasos": [
+      "1. El accidente en horario laboral durante trabajo en casa o teletrabajo reportado SÍ cuenta como presunto Accidente de Trabajo.",
+      "2. Reporta de inmediato a tu jefe y a la ARL para valoración médica y cobertura."
+    ],
+    "norma_vigente": "Ley 1562 de 2012, Ley 1221 de 2008 y Ley 2088 de 2021."
+  },
+  {
+    "id": "consulta_enfermedad_ti",
+    "prioridad": 2,
+    "palabras_clave": [
+      "tunel carpiano",
+      "fatiga visual",
+      "ojos",
+      "muneca",
+      "tendinitis",
+      "dolor espalda"
+    ],
+    "respuesta_pasos": [
+      "1. Solicita valoración médica ocupacional o cita por EPS para estudio de posible origen laboral.",
+      "2. El médico remitirá a calificación ante ARL según la Tabla de Enfermedades Laborales."
+    ],
+    "norma_vigente": "Decreto 1477 de 2014 y Ley 1562 de 2012."
+  },
+  {
+    "id": "consulta_ergonomia",
+    "prioridad": 2,
+    "palabras_clave": [
+      "pausa activa",
+      "ergonomia",
+      "silla",
+      "escritorio",
+      "monitor",
+      "valoracion"
+    ],
+    "respuesta_pasos": [
+      "1. Aplica la regla 20-20-20 cada 20 minutos y realiza pausas activas a las 10:00 a.m. y 3:00 p.m.",
+      "2. Solicita inspección ergonómica de tu puesto al Coordinador SST."
+    ],
+    "norma_vigente": "Resolución 0312 de 2019 y Guías de Ergonomía TI."
+  },
+  {
+    "id": "saludo",
+    "prioridad": 3,
+    "palabras_clave": [
+      "hola",
+      "buenos dias",
+      "buenas tardes",
+      "ayuda"
+    ],
+    "respuesta_pasos": [
+      "¡Hola! Soy el Asistente SST de IbaguéTech Solutions. Selecciona una ruta rápida o escribe tu consulta."
+    ],
+    "norma_vigente": "Orientación informativa SG-SST (no sustituye dictamen médico ni asesoría jurídica)."
+  },
+  {
+    "id": "despedida",
+    "prioridad": 3,
+    "palabras_clave": [
+      "gracias",
+      "adios",
+      "chao",
+      "hasta luego"
+    ],
+    "respuesta_pasos": [
+      "Con gusto. Recuerda reportar cualquier condición insegura a tiempo. ¡Cuida tu salud!"
+    ],
+    "norma_vigente": "Cultura de Autocuidado SG-SST."
+  },
+  {
+    "id": "fallback",
+    "prioridad": 99,
+    "palabras_clave": [],
+    "respuesta_pasos": [
+      "No tengo una ruta específica para esa consulta y no debo inventar normas. Usa las 5 rutas rápidas o escribe a sst@ibaguetech.co."
+    ],
+    "norma_vigente": "Orientación SG-SST IbaguéTech Solutions."
+  }
+]

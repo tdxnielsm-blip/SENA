@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal SST Interactivo — IbaguéTech Solutions S.A.S.</title>
+  <style>
+    :root { --primary: #1B4332; --accent: #2D6A4F; --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #CBD5E1; }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--primary); color: #fff; padding: 20px 24px; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.9; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 12px 24px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    nav button { border: 1px solid var(--border); background: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text); }
+    nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    select, input[type="search"] { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { background: var(--primary); color: #fff; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+    .Alto { background: #FEE2E2; color: #991B1B; }
+    .Medio { background: #FEF3C7; color: #92400E; }
+    .Bajo { background: #DCFCE7; color: #166534; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .timer-box { text-align: center; background: var(--primary); color: #fff; border-radius: 14px; padding: 28px; margin-bottom: 20px; }
+    .timer-box .clock { font-size: 3rem; font-weight: 800; margin: 10px 0; }
+    .btn { background: #10B981; color: #0F172A; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; margin: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Portal SG-SST Interactivo — IbaguéTech Solutions S.A.S.</h1>
+    <p>Aprendiz: Tyler Daniel Santos Martinez | Ficha: 3458816 | ADSO (228118)</p>
+  </header>
+  <nav>
+    <button class="active" onclick="showTab('matriz', this)">Matriz GTC 45</button>
+    <button onclick="showTab('pausas', this)">Pausas Activas y 20-20-20</button>
+    <button onclick="showTab('galeria', this)">20 Peligros (Antes/Después)</button>
+    <button onclick="showTab('glosario', this)">Glosario SST (30)</button>
+    <button onclick="showTab('puesto', this)">Puesto Ideal y QA</button>
+  </nav>
+  <main>
+    <section id="matriz" class="panel active">
+      <h2>Matriz de Peligros Interactiva (GTC 45)</h2>
+      <div class="filters">
+        <select id="fNivel" onchange="renderMatriz()">
+          <option value="">Todos los niveles</option>
+          <option value="Alto">Nivel Alto</option>
+          <option value="Medio">Nivel Medio</option>
+          <option value="Bajo">Nivel Bajo</option>
+        </select>
+        <select id="fClasif" onchange="renderMatriz()">
+          <option value="">Todas las clasificaciones</option>
+          <option value="Seguridad">Condiciones de seguridad</option>
+          <option value="Biomecánico">Biomecánico</option>
+          <option value="Físico">Físico</option>
+          <option value="Químico">Químico</option>
+          <option value="Psicosocial">Psicosocial</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr><th>Área</th><th>Clasificación GTC 45</th><th>Peligro</th><th>Nivel</th><th>Control Propuesto</th></tr></thead>
+        <tbody id="matrizBody"></tbody>
+      </table>
+    </section>
+
+    <section id="pausas" class="panel">
+      <h2>Temporizador Regla 20-20-20 y Pausas Activas</h2>
+      <div class="timer-box">
+        <div>Cada 20 minutos, descansa 20 segundos mirando un punto a 6 metros (20 pies)</div>
+        <div class="clock" id="clock">20:00</div>
+        <button class="btn" onclick="startTimer()">Iniciar 20 min</button>
+        <button class="btn" onclick="startBreak20s()">Probar descanso 20 s</button>
+        <button class="btn" style="background:#E2E8F0" onclick="resetTimer()">Reiniciar</button>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Manos y Muñecas</h3><p>Extiende el brazo al frente y flexiona suavemente la muñeca hacia arriba y abajo por 15 segundos cada lado.</p></div>
+        <div class="card"><h3>Cuello y Hombros</h3><p>Inclina la cabeza lateralmente 15 segundos por lado y realiza círculos suaves de hombros hacia atrás.</p></div>
+        <div class="card"><h3>Tronco y Espalda</h3><p>Ponte de pie, entrelaza las manos arriba y estira la columna vertebral durante 20 segundos respirando profundo.</p></div>
+      </div>
+    </section>
+
+    <section id="galeria" class="panel">
+      <h2>Galería de 20 Peligros SST — Antes y Después</h2>
+      <div class="grid" id="galeriaGrid"></div>
+    </section>
+
+    <section id="glosario" class="panel">
+      <h2>Buscador en Vivo — Glosario SST (30 Términos)</h2>
+      <div class="filters"><input type="search" id="qGlosario" placeholder="Buscar término o ejemplo..." oninput="renderGlosario()" style="width:100%;max-width:420px;"></div>
+      <div class="grid" id="glosarioGrid"></div>
+    </section>
+
+    <section id="puesto" class="panel">
+      <h2>Puesto de Trabajo Ideal y Lista de Chequeo QA</h2>
+      <div class="card" style="margin-bottom:16px">
+        <h3>Especificaciones del Puesto Ideal</h3>
+        <p>Escritorio mate (70-75 cm), silla ergonómica 5 ruedas con soporte lumbar, monitor superior a nivel de ojos (50-70 cm), teclado con apoyamuñecas, iluminación LED 400 lux y canaleta elevada RETIE con GFCI.</p>
+      </div>
+      <div class="card">
+        <h3>Lista de Chequeo QA de Ergonomía</h3>
+        <label style="display:block;margin:8px 0"><input type="checkbox"> Codos a 90°-100° y pies apoyados completamente.</label>
+        <label style="display:block;margin:8px 0"><input type="checkbox"> Borde superior del monitor a la altura de los ojos.</label>
+        <label style="display:block;margin:8px 0"><input type="checkbox"> Cero reflejos directos sobre la pantalla.</label>
+        <label style="display:block;margin:8px 0"><input type="checkbox"> Cables recogidos en canaleta elevada (cero cables en piso).</label>
+        <label style="display:block;margin:8px 0"><input type="checkbox"> Pausas activas y regla 20-20-20 cumplidas.</label>
+      </div>
+    </section>
+  </main>
+  <script>
+    const matrizData = [
+      {area:"Desarrollo TI", clasif:"Seguridad", peligro:"Regleta sobrecargada en piso junto a líquidos", nivel:"Alto", control:"Canaleta elevada + GFCI + termos con tapa"},
+      {area:"Sala de Servidores", clasif:"Seguridad", peligro:"Rack 42U sin anclaje sísmico", nivel:"Alto", control:"Pernos de anclaje a piso técnico y muro"},
+      {area:"Pasillos", clasif:"Seguridad", peligro:"Cables Ethernet sin canaleta de piso", nivel:"Medio", control:"Canaleta metálica señalizada NTC 1461"},
+      {area:"Desarrollo TI", clasif:"Biomecánico", peligro:"Digitación prolongada sin apoyamuñecas", nivel:"Medio", control:"Teclado ergonómico y pausas activas"},
+      {area:"Desarrollo TI", clasif:"Físico", peligro:"Deslumbramiento solar en pantallas", nivel:"Medio", control:"Persianas blackout y luminaria 4000K"},
+      {area:"Bodega RAEE", clasif:"Químico", peligro:"Soplado de polvo y tóner sin extracción", nivel:"Alto", control:"Aspiración HEPA y respirador N95"},
+      {area:"Soporte / QA", clasif:"Psicosocial", peligro:"Jornadas extendidas en cierre de sprint", nivel:"Medio", control:"Planificación realista y Ley 2191/2022"},
+      {area:"Cafetería", clasif:"Seguridad", peligro:"Piso húmedo sin señalización", nivel:"Bajo", control:"Aviso amarillo y cinta antideslizante"}
+    ];
+    const peligros20 = [
+      ["1. Regleta sobrecargada","Eliminar regletas en piso; instalar GFCI."],
+      ["2. Cables sin canaleta","Instalar canaleta de piso señalizada."],
+      ["3. Silla usada como escalera","Usar escalera dieléctrica tipo tijera."],
+      ["4. Rack 42U sin anclar","Anclaje antisísmico a piso y muro."],
+      ["5. Piso húmedo sin aviso","Colocar cono amarillo y franjas de secado."],
+      ["6. Corte UTP con bisturí","Usar peladora certificada y guantes anticorte."],
+      ["7. Levantamiento manual de UPS","Usar carrito elevador hidráulico."],
+      ["8. Cajas altas sin topes","Instalar topes y bajar cargas pesadas."],
+      ["9. Moto sin reflectivo bajo lluvia","Priorizar soporte remoto y kit impermeable."],
+      ["10. Alcohol isopropílico sin etiqueta","Etiquetado SGA y gafas de seguridad."],
+      ["11. Cautín fuera de base","Estación con soporte térmico y apagado auto."],
+      ["12. Ventilador sin LOTO","Aplicar bloqueo LOTO y rejilla protectora."],
+      ["13. Baldosa removida sin conos","Acordonar perímetro con cinta de peligro."],
+      ["14. Polvo y tóner en depósito","Aspiración HEPA y mascarilla N95."],
+      ["15. Desconexión UPS manos húmedas","Desconectar por clavija con manos secas."],
+      ["16. Silla con base fisurada","Retiro inmediato y reemplazo certificado."],
+      ["17. Calor >36°C en servidores","Sensor IoT de temperatura y aire respaldo."],
+      ["18. Batería de litio hinchada","Contenedor ignífugo con arena y gafas."],
+      ["19. Reflejo solar en monitor","Persianas regulables y luz 4000K."],
+      ["20. Jornadas >11h en sprint","Respeto a desconexión laboral y pausas."]
+    ];
+    const glosarioMini = [
+      ["Peligro","Fuente o acto con potencial de daño (Dec. 1072/2015)."],
+      ["Riesgo","Probabilidad por severidad del daño."],
+      ["ATEL","Accidentes de Trabajo y Enfermedades Laborales."],
+      ["Acto Subestándar","Comportamiento que viola procedimiento seguro."],
+      ["Condición Insegura","Circunstancia física riesgosa en el entorno."],
+      ["COPASST","Comité Paritario de Seguridad y Salud en el Trabajo."],
+      ["CCL","Comité de Convivencia Laboral (Res. 3461/2025)."],
+      ["LOTO","Bloqueo y etiquetado eléctrico antes de intervenir."],
+      ["SVI","Síndrome Visual Informático por uso continuo de pantallas."],
+      ["RAEE","Residuos de Aparatos Eléctricos y Electrónicos."]
+    ];
+    function showTab(id, btn){
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function renderMatriz(){
+      const n = document.getElementById('fNivel').value;
+      const c = document.getElementById('fClasif').value;
+      const rows = matrizData.filter(r => (!n || r.nivel===n) && (!c || r.clasif===c));
+      document.getElementById('matrizBody').innerHTML = rows.map(r=>`<tr><td>${r.area}</td><td>${r.clasif}</td><td>${r.peligro}</td><td><span class="badge ${r.nivel}">${r.nivel}</span></td><td>${r.control}</td></tr>`).join('');
+    }
+    document.getElementById('galeriaGrid').innerHTML = peligros20.map(p=>`<div class="card"><strong>${p[0]}</strong><p style="margin:6px 0 0;color:#2D6A4F"><strong>Después:</strong> ${p[1]}</p></div>`).join('');
+    function renderGlosario(){
+      const q = document.getElementById('qGlosario').value.toLowerCase();
+      const items = glosarioMini.filter(g => g[0].toLowerCase().includes(q) || g[1].toLowerCase().includes(q));
+      document.getElementById('glosarioGrid').innerHTML = items.map(g=>`<div class="card"><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('');
+    }
+    let timerInt, secs = 1200;
+    function updateClock(){ const m=String(Math.floor(secs/60)).padStart(2,'0'), s=String(secs%60).padStart(2,'0'); document.getElementById('clock').textContent=`${m}:${s}`; }
+    function startTimer(){ clearInterval(timerInt); secs=1200; updateClock(); timerInt=setInterval(()=>{ if(secs>0){secs--;updateClock();} else{clearInterval(timerInt);alert('¡Tiempo de pausa visual 20-20-20!');} },1000); }
+    function startBreak20s(){ clearInterval(timerInt); secs=20; updateClock(); timerInt=setInterval(()=>{ if(secs>0){secs--;updateClock();} else{clearInterval(timerInt);alert('¡Descanso visual completado!');} },1000); }
+    function resetTimer(){ clearInterval(timerInt); secs=1200; updateClock(); }
+    renderMatriz(); renderGlosario();
+  </script>
+</body>
+</html>

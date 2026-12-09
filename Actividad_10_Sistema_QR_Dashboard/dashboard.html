@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard SST (PHVA) — IbaguéTech</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #F8FAFC; color: #0F172A; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: #fff; border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px; }
+    .kpi strong { font-size: 1.8rem; display: block; color: #1B4332; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 16px; }
+    th, td { padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 0.88rem; }
+    th { background: #1B4332; color: #fff; }
+    .btn { padding: 8px 14px; background: #1B4332; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Tablero de Seguimiento SST (Ciclo PHVA)</h1>
+  <div class="kpis" id="kpis"></div>
+  <div style="max-width:480px;background:#fff;padding:14px;border-radius:10px;border:1px solid #CBD5E1;">
+    <canvas id="chart"></canvas>
+  </div>
+  <div style="margin-top:16px;">
+    <button class="btn" onclick="exportCSV()">Exportar historial CSV</button>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Zona</th><th>Tipo</th><th>Peligro GTC 45</th><th>Prioridad</th><th>Estado</th><th>Acción Correctiva / Cierre</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <script>
+    const seed = [
+      {id_reporte:"SST-2026-001",fecha_creacion:"2026-12-01T10:15:00-05:00",zona:"Sala_Servidores_Rack_01",tipo_evento:"Condición insegura",peligro_gtc45:"Condiciones de seguridad - Eléctrico",prioridad:"Alta",descripcion:"Regleta deteriorada",estado:"Cerrado",accion_correctiva:"Reemplazo por regleta GFCI",fecha_cierre:"2026-12-01T14:00:00-05:00"},
+      {id_reporte:"SST-2026-002",fecha_creacion:"2026-12-02T09:00:00-05:00",zona:"Pasillos_Salida_Emergencia",tipo_evento:"Condición insegura",peligro_gtc45:"Condiciones de seguridad - Locativo",prioridad:"Alta",descripcion:"Caja obstruyendo extintor CO2",estado:"Cerrado",accion_correctiva:"Retiro inmediato de caja",fecha_cierre:"2026-12-02T09:30:00-05:00"},
+      {id_reporte:"SST-2026-003",fecha_creacion:"2026-12-03T11:20:00-05:00",zona:"Estaciones_Desarrollo_TI",tipo_evento:"Acto subestándar",peligro_gtc45:"Condiciones de seguridad - Eléctrico",prioridad:"Media",descripcion:"Bebida abierta junto a laptop",estado:"Cerrado",accion_correctiva:"Entrega de termo con tapa",fecha_cierre:"2026-12-03T16:00:00-05:00"},
+      {id_reporte:"SST-2026-004",fecha_creacion:"2026-12-04T15:10:00-05:00",zona:"Bodega_RAEE",tipo_evento:"Condición insegura",peligro_gtc45:"Químico - Sustancias / Polvo",prioridad:"Alta",descripcion:"Batería de litio hinchada sin contención",estado:"Cerrado",accion_correctiva:"Traslado a recipiente ignífugo",fecha_cierre:"2026-12-04T16:15:00-05:00"},
+      {id_reporte:"SST-2026-005",fecha_creacion:"2026-12-05T08:45:00-05:00",zona:"Laboratorio_Hardware",tipo_evento:"Incidente de trabajo",peligro_gtc45:"Condiciones de seguridad - Eléctrico",prioridad:"Media",descripcion:"Cautín encendido sin base",estado:"Cerrado",accion_correctiva:"Instalación de soporte térmico",fecha_cierre:"2026-12-05T11:00:00-05:00"},
+      {id_reporte:"SST-2026-006",fecha_creacion:"2026-12-06T14:00:00-05:00",zona:"Estaciones_Desarrollo_TI",tipo_evento:"Condición insegura",peligro_gtc45:"Biomecánico - Postura / Cargas",prioridad:"Media",descripcion:"Silla con pistón dañado",estado:"Cerrado",accion_correctiva:"Reposición de silla certificada",fecha_cierre:"2026-12-07T09:00:00-05:00"},
+      {id_reporte:"SST-2026-007",fecha_creacion:"2026-12-07T10:00:00-05:00",zona:"Area_Descanso_Cafeteria",tipo_evento:"Condición insegura",peligro_gtc45:"Condiciones de seguridad - Locativo",prioridad:"Baja",descripcion:"Falta cinta antideslizante en umbral",estado:"En intervención",accion_correctiva:"Compra de cinta aprobada",fecha_cierre:""},
+      {id_reporte:"SST-2026-008",fecha_creacion:"2026-12-08T11:00:00-05:00",zona:"Sala_Servidores_Rack_01",tipo_evento:"Condición insegura",peligro_gtc45:"Físico - Iluminación / Térmico",prioridad:"Alta",descripcion:"Temperatura en rack subió a 32°C",estado:"Reportado",accion_correctiva:"",fecha_cierre:""},
+      {id_reporte:"SST-2026-009",fecha_creacion:"2026-12-08T16:30:00-05:00",zona:"Estaciones_Desarrollo_TI",tipo_evento:"Incidente de trabajo",peligro_gtc45:"Condiciones de seguridad - Locativo",prioridad:"Media",descripcion:"Casi tropiezo con patch cord",estado:"En intervención",accion_correctiva:"Canaleta en instalación",fecha_cierre:""},
+      {id_reporte:"SST-2026-010",fecha_creacion:"2026-12-09T07:30:00-05:00",zona:"Pasillos_Salida_Emergencia",tipo_evento:"Condición insegura",peligro_gtc45:"Condiciones de seguridad - Locativo",prioridad:"Baja",descripcion:"Señal de salida con polvo",estado:"Reportado",accion_correctiva:"",fecha_cierre:""}
+    ];
+    if (!localStorage.getItem('reportes_sst')) localStorage.setItem('reportes_sst', JSON.stringify(seed));
+    function render() {
+      const data = JSON.parse(localStorage.getItem('reportes_sst') || '[]');
+      const cerrados = data.filter(d => d.estado === 'Cerrado').length;
+      const altas = data.filter(d => d.prioridad === 'Alta' && d.estado !== 'Cerrado').length;
+      const pct = data.length ? Math.round((cerrados / data.length) * 100) : 0;
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi">Total Reportes<strong>${data.length}</strong></div>
+        <div class="kpi">Abiertos<strong>${data.length - cerrados}</strong></div>
+        <div class="kpi">Cierre Efectivo<strong>${pct}%</strong></div>
+        <div class="kpi">Alertas Alta Activas<strong>${altas}</strong></div>`;
+      document.getElementById('tbody').innerHTML = data.map((d, i) => `
+        <tr><td>${d.id_reporte}</td><td>${d.zona}</td><td>${d.tipo_evento}</td><td>${d.peligro_gtc45}</td><td>${d.prioridad}</td><td>${d.estado}</td>
+        <td>${d.estado==='Cerrado' ? d.accion_correctiva : `<button class="btn" onclick="cerrar(${i})">Cerrar PHVA</button>`}</td></tr>`).join('');
+      const counts = {};
+      data.forEach(d => counts[d.tipo_evento] = (counts[d.tipo_evento] || 0) + 1);
+      new Chart(document.getElementById('chart'), { type: 'bar', data: { labels: Object.keys(counts), datasets: [{ label: 'Reportes por tipo', data: Object.values(counts), backgroundColor: '#2D6A4F' }] } });
+    }
+    function cerrar(i) {
+      const acc = prompt('Ingrese acción correctiva aplicada (Jerarquía de Controles):');
+      if (!acc) return;
+      const data = JSON.parse(localStorage.getItem('reportes_sst'));
+      data[i].estado = 'Cerrado'; data[i].accion_correctiva = acc; data[i].fecha_cierre = new Date().toISOString();
+      localStorage.setItem('reportes_sst', JSON.stringify(data));
+      render();
+    }
+    function exportCSV() {
+      const data = JSON.parse(localStorage.getItem('reportes_sst'));
+      const csv = ['id_reporte,zona,tipo_evento,peligro_gtc45,prioridad,estado,accion_correctiva,fecha_cierre', ...data.map(d => `"${d.id_reporte}","${d.zona}","${d.tipo_evento}","${d.peligro_gtc45}","${d.prioridad}","${d.estado}","${d.accion_correctiva}","${d.fecha_cierre}"`)].join('
+');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'historial_sst_ibaguetech.csv'; a.click();
+    }
+    render();
+  </script>
+</body>
+</html>

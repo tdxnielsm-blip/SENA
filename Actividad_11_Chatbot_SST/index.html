@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente Virtual SST — IbaguéTech</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #F1F5F9; display: flex; justify-content: center; padding: 20px; }
+    .chat { width: 100%; max-width: 520px; background: #fff; border-radius: 16px; border: 1px solid #CBD5E1; overflow: hidden; display: flex; flex-direction: column; height: 85vh; }
+    .hdr { background: #1B4332; color: #fff; padding: 16px; font-weight: 700; }
+    .msgs { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; line-height: 1.4; }
+    .user { align-self: flex-end; background: #1B4332; color: #fff; }
+    .bot { align-self: flex-start; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0; }
+    .alert0 { background: #FEE2E2; border: 2px solid #DC2626; color: #7F1D1D; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+    .chips button { font-size: 0.78rem; padding: 6px 10px; border-radius: 999px; border: 1px solid #2D6A4F; background: #fff; color: #1B4332; cursor: pointer; }
+    .inp { display: flex; border-top: 1px solid #CBD5E1; }
+    .inp input { flex: 1; border: none; padding: 12px; font-size: 0.95rem; outline: none; }
+    .inp button { background: #1B4332; color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="chat" role="region" aria-label="Asistente Virtual SST">
+    <div class="hdr">Asistente SST — IbaguéTech Solutions</div>
+    <div class="msgs" id="msgs" aria-live="polite">
+      <div class="msg bot">Hola, soy tu Asistente SST. Brindo orientación sobre rutas internas (no sustituyo dictámenes médicos ni asesoría jurídica). ¿En qué te ayudo?</div>
+    </div>
+    <div class="chips">
+      <button onclick="send('Tuve un accidente de trabajo')">Accidente</button>
+      <button onclick="send('Tuve un incidente')">Incidente</button>
+      <button onclick="send('Contacto COPASST')">COPASST</button>
+      <button onclick="send('Caso de acoso laboral')">Acoso (CCL)</button>
+      <button onclick="send('Quien paga incapacidad')">Prestaciones</button>
+    </div>
+    <div class="inp">
+      <input id="txt" aria-label="Escribe tu consulta SST" placeholder="Escribe tu consulta SST..." onkeydown="if(event.key==='Enter') send()" />
+      <button onclick="send()" aria-label="Enviar consulta">Enviar</button>
+    </div>
+  </div>
+  <script>
+    let intents = [];
+    fetch('data/intents_sst.json').then(r=>r.json()).then(d=>intents=d);
+    function normalize(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w\s]/g," "); }
+    function matchIntent(text) {
+      const clean = normalize(text);
+      const sorted = [...intents].sort((a,b)=>a.prioridad-b.prioridad);
+      for (const it of sorted) {
+        if (it.palabras_clave.some(k => clean.includes(normalize(k)))) return it;
+      }
+      return intents.find(i => i.id === 'fallback');
+    }
+    function send(preset) {
+      const inp = document.getElementById('txt');
+      const val = (preset || inp.value).trim();
+      if (!val) return;
+      if (!preset) inp.value = '';
+      addMsg(val, 'user');
+      const it = matchIntent(val);
+      let html = it.respuesta_pasos.map(p => `<div>${p}</div>`).join('');
+      if (it.nota_privacidad) html += `<div style="margin-top:6px;color:#B45309;"><strong>${it.nota_privacidad}</strong></div>`;
+      html += `<div style="margin-top:6px;font-size:0.8rem;color:#475569;"><em>Norma: ${it.norma_vigente}</em> — Orientación informativa.</div>`;
+      addMsg(html, it.prioridad === 0 ? 'bot alert0' : 'bot', true);
+    }
+    function addMsg(content, cls, isHtml=false) {
+      const d = document.createElement('div'); d.className = `msg ${cls}`;
+      if (isHtml) d.innerHTML = content; else d.textContent = content;
+      const m = document.getElementById('msgs'); m.appendChild(d); m.scrollTop = m.scrollHeight;
+    }
+  </script>
+</body>
+</html>

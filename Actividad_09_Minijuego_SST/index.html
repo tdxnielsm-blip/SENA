@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Decisiones SST — IbaguéTech</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="startScreen">
+      <h1>Simulador de Decisiones SST</h1>
+      <p>Identifica la intervención correcta según la Jerarquía de Controles en IbaguéTech Solutions S.A.S. Tienes 3 vidas y 90 segundos.</p>
+      <button class="btn btn-primary" onclick="startGame()">Jugar Ahora</button>
+    </div>
+    <div id="gameScreen" class="hidden">
+      <div class="hud">
+        <span id="hudVidas">❤️❤️❤️</span>
+        <span id="hudPuntos">0 pts</span>
+        <span id="hudTiempo">90s</span>
+        <span id="hudProg">1/10</span>
+      </div>
+      <div id="escenario" style="color:#F59E0B;font-weight:700;margin-bottom:8px;"></div>
+      <h2 id="situacion" style="margin-top:0;font-size:1.2rem;"></h2>
+      <div id="opciones"></div>
+    </div>
+    <div id="endScreen" class="hidden">
+      <h2>Resultado Final SST</h2>
+      <p id="finalStats" style="font-size:1.15rem;font-weight:700;color:#10B981;"></p>
+      <p id="finalFallos"></p>
+      <button class="btn btn-primary" onclick="startGame()">Volver a Jugar</button>
+    </div>
+  </div>
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <h3 id="fbTitle"></h3>
+      <p id="fbText"></p>
+      <button class="btn btn-primary" onclick="nextReto()">Continuar</button>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
